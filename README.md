@@ -40,9 +40,8 @@ typst compile --root . --font-path ./assets/typst-fonts/ --font-path ./assets/fo
 
 ## 复现 Artifacts
 
-生成`typst-docs-v0.11.0.json`：
+生成 `typst-docs-v0.15.1.json`：
 
 ```bash
-cargo install --git https://github.com/typst/typst --locked typst-docs --features="cli" --tag v0.11.0
-typst-docs --out-file ./assets/artifacts/typst-docs-v0.11.0.json --assets-dir target/typst-docs/assets
+cargo run --manifest-path crates/gen-typst-docs/Cargo.toml --release -- ./assets/artifacts/typst-docs-v0.15.1.json
 ```

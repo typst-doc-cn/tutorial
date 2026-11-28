@@ -1,43 +1,23 @@
 #import "mod.typ": *
-#import "/typ/typst-meta/docs.typ": typst-v11
+#import "/typ/typst-meta/docs.typ": typst-docs
 #import "@preview/cmarker:0.1.0": render as md
 
 #show: book.page.with(title: [参考：函数表（字典序）])
 
-#let table-lnk(name, ref, it, scope: (:), res: none, ..args) = (
-  align(center + horizon, link("todo", name)),
-  it,
-  align(
-    horizon,
-    {
-      set heading(bookmarked: false, outlined: false)
-      eval(it.text, mode: "markup", scope: scope)
-    },
-  ),
-)
-
-#let table-item(c, mp, featured) = {
+#let table-item(c, mp) = {
   let item = mp.at(c)
 
-  (typst-func(c), item.title, ..featured(item))
+  (typst-func(c), item.title, md(item.oneliner))
 }
 
-#let table-items(mp, featured) = mp.keys().sorted().map(it => table-item(it, mp, featured)).flatten()
-
-#let featured-func(item) = {
-  return (md(item.body.content.oneliner),)
-}
-
-#let featured-scope-item(item) = {
-  return (md(item.oneliner),)
-}
+#let table-items(mp) = mp.keys().sorted().map(it => table-item(it, mp)).flatten()
 
 == 分类：函数
 
 #table(
   columns: (1fr, 1fr, 2fr),
   [函数], [名称], [描述],
-  ..table-items(typst-v11.funcs, featured-func),
+  ..table-items(typst-docs.funcs),
 )
 
 == 分类：方法
@@ -45,7 +25,7 @@
 #table(
   columns: (1fr, 1fr, 2fr),
   [方法], [名称], [描述],
-  ..table-items(typst-v11.scoped-items, featured-scope-item),
+  ..table-items(typst-docs.scoped-items),
 )
 
 #if false [
