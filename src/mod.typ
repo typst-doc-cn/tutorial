@@ -5,7 +5,7 @@
 #import "/typ/templates/page.typ": main-color, get-page-width, plain-text
 #import "/typ/templates/template-link.typ": enable-heading-hash
 
-#import "/typ/typst-meta/docs.typ": typst-v11
+#import "/typ/typst-meta/docs.typ": typst-docs
 
 #let refs = {
   let cl = book.cross-link
@@ -307,37 +307,57 @@
   "int": refs.ref-typebase,
   "bool": refs.ref-typebase,
   "float": refs.ref-typebase,
+  "decimal": refs.ref-typebase,
   "str": refs.ref-typebase,
   "array": refs.ref-typebase,
   "dict": refs.ref-typebase,
+  "dictionary": refs.ref-typebase,
   "none": refs.ref-typebase,
   "ratio": refs.ref-length,
+  "length": refs.ref-length,
+  "relative": refs.ref-length,
+  "angle": refs.ref-length,
+  "fraction": refs.ref-length,
   "alignment": refs.ref-layout,
+  "direction": refs.ref-layout,
+  "datetime": refs.ref-datetime,
+  "duration": refs.ref-datetime,
   "version": refs.ref-type-builtin,
   "any": refs.ref-type-builtin,
+  "auto": refs.ref-type-builtin,
   "bytes": refs.ref-type-builtin,
+  "content": refs.ref-type-builtin,
+  "function": refs.ref-type-builtin,
+  "arguments": refs.ref-type-builtin,
+  "module": refs.ref-type-builtin,
+  "plugin": refs.ref-type-builtin,
   "label": refs.ref-type-builtin,
+  "selector": refs.ref-type-builtin,
   "type": refs.ref-type-builtin,
   "regex": refs.ref-type-builtin,
 )
 
 #let show-type(ty) = {
+  let badge = box(fill: darkify(rgb("eff0f3")), outset: 2pt, radius: 2pt, raw(ty))
   h(3pt)
-  ref-ty-locs.at(ty)(
-    reference: label("reference-type-" + ty),
-    box(fill: darkify(rgb("eff0f3")), outset: 2pt, radius: 2pt, raw(ty)),
-  )
+  if ty in ref-ty-locs {
+    ref-ty-locs.at(ty)(
+      reference: label("reference-type-" + ty),
+      badge,
+    )
+  } else {
+    badge
+  }
   h(3pt)
 }
 
 #let ref-signature(name, kind: "scope") = {
   let fn = if kind == "scope" {
-    typst-v11.scoped-items.at(name)
+    typst-docs.scoped-items.at(name)
   } else if kind == "cons" {
-    let ty = typst-v11.types.at(name)
-    ty.body.content.constructor
+    typst-docs.types.at(name).constructor
   } else {
-    typst-v11.funcs.at(name)
+    typst-docs.funcs.at(name)
   }
 
   context {

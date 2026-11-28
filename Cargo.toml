@@ -11,6 +11,7 @@ repository = "https://github.com/typst-doc-cn/tutorial"
 [workspace]
 resolver = "2"
 members = ["crates/*"]
+exclude = ["crates/gen-typst-docs"]
 
 [workspace.dependencies]
 typst = "0.13.1"
