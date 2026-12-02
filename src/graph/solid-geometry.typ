@@ -78,6 +78,7 @@
 == 六面体
 
 #code(
+  al: top,
   ```typ
   #import "@preview/cetz:0.3.4": *
   #align(center, canvas({
